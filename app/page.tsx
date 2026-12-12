@@ -38,7 +38,7 @@ export default function SurveyForm() {
   }
 
   const handleInvalid = (e: React.InvalidEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>, fieldLabel: string) => {
-    const target = e.target
+    const target = e.currentTarget
     if (target.validity.valueMissing) {
       target.setCustomValidity(`${fieldLabel}を入力してください`)
     } else if (target.validity.typeMismatch && target.type === 'email') {
@@ -163,11 +163,11 @@ export default function SurveyForm() {
                   checked={formData[field.id] === option}
                   onChange={e => handleChange(field.id, e.target.value)}
                   onInvalid={e => {
-                    const target = e.target as HTMLInputElement
+                    const target = e.currentTarget as HTMLInputElement
                     target.setCustomValidity(`${field.label}を選択してください`)
                   }}
                   onInput={e => {
-                    const target = e.target as HTMLInputElement
+                    const target = e.currentTarget as HTMLInputElement
                     target.setCustomValidity('')
                   }}
                   required={field.required && index === 0}
